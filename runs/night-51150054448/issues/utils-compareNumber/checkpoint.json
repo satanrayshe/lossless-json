@@ -1,21 +1,24 @@
 {
   "workflowRunId": "workflow_run_89832212-7a8d-4552-aad4-9030fabe15ca",
   "checkpoint": {
-    "id": "workflow_checkpoint_bbcb78cd-7782-4e2f-b6c5-e0d261ebfde3",
+    "id": "workflow_checkpoint_05452743-ffa4-403b-9b3e-30baf00b10f8",
     "phase": "after_superstep",
-    "superstep": 0,
-    "createdAt": "2026-12-22T19:33:06.769Z",
+    "superstep": 1,
+    "createdAt": "2026-12-22T19:33:46.443Z",
     "completedNodeIds": [
-      "input"
+      "input",
+      "step_pin"
     ],
     "scheduledNodeIds": [
-      "input"
+      "input",
+      "step_pin"
     ],
     "matchedEdgeIds": [
-      "input-step-pin"
+      "input-step-pin",
+      "step-pin-step-bite"
     ],
     "nextNodeIds": [
-      "step_pin"
+      "step_bite"
     ],
     "state": {
       "input": {
@@ -24,6 +27,18 @@
       "nodes": {
         "input": {
           "issue": "utils-compareNumber"
+        },
+        "step_pin": {
+          "id": "tool_call_92078db4-026c-45e8-a20a-1eb493f4b37c",
+          "name": "step_pin",
+          "ok": true,
+          "content": {
+            "step": "pin",
+            "summary": "50 pins"
+          },
+          "metadata": {
+            "durationMs": 39671
+          }
         }
       },
       "steps": [
@@ -39,6 +54,41 @@
           },
           "output": {
             "issue": "utils-compareNumber"
+          }
+        },
+        {
+          "nodeId": "step_pin",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T19:33:06.769Z",
+          "endedAt": "2026-12-22T19:33:46.442Z",
+          "input": {
+            "issue": "utils-compareNumber"
+          },
+          "output": {
+            "id": "tool_call_92078db4-026c-45e8-a20a-1eb493f4b37c",
+            "name": "step_pin",
+            "ok": true,
+            "content": {
+              "step": "pin",
+              "summary": "50 pins"
+            },
+            "metadata": {
+              "durationMs": 39671
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_92078db4-026c-45e8-a20a-1eb493f4b37c",
+            "name": "step_pin",
+            "ok": true,
+            "content": {
+              "step": "pin",
+              "summary": "50 pins"
+            },
+            "metadata": {
+              "durationMs": 39671
+            }
           }
         }
       ]
