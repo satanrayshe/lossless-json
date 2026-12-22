@@ -1,7 +1,7 @@
 {
   "startedAt": "2026-12-22T19:32:55.183Z",
   "endsAt": "2026-12-22T19:48:55.183Z",
-  "finishedAt": "",
+  "finishedAt": "2026-12-22T19:37:04.981Z",
   "runUrl": "https://github.com/satanrayshe/lossless-json/actions/runs/51150054448",
   "attempted": [
     "utils-compareNumber"
