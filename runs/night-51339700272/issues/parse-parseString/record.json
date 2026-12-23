@@ -1,0 +1,23 @@
+{
+  "id": "parse-parseString",
+  "file": "src/parse.ts",
+  "functionName": "parseString",
+  "declaration": "function parseString() {",
+  "startLine": 162,
+  "endLine": 201,
+  "findings": [
+    {
+      "rule": "typescript:S3776",
+      "line": 162,
+      "message": "Refactor this function to reduce its Cognitive Complexity from 26 to the 15 allowed."
+    }
+  ],
+  "baseSha": "60a491811fd5ac31a4ca79ee6f8adc142dc3333b",
+  "pinCases": 0,
+  "pinRequests": 0,
+  "strengthened": false,
+  "attempts": [],
+  "verdict": "",
+  "reason": "",
+  "closed": false
+}
