@@ -4,12 +4,13 @@
   "finishedAt": "",
   "runUrl": "https://github.com/satanrayshe/lossless-json/actions/runs/51339700272",
   "attempted": [
-    "utils-compareNumber"
+    "utils-compareNumber",
+    "stringify-stringifyArray"
   ],
-  "current": "",
-  "currentStartedAt": "2026-12-23T13:08:56.417Z",
+  "current": "stringify-stringifyArray",
+  "currentStartedAt": "2026-12-23T13:47:31.361Z",
   "backlogStart": 8,
-  "backlogNow": 8,
+  "backlogNow": 5,
   "skipped": [],
   "handOvers": 0
 }

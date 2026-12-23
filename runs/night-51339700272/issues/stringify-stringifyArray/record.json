@@ -1,0 +1,23 @@
+{
+  "id": "stringify-stringifyArray",
+  "file": "src/stringify.ts",
+  "functionName": "stringifyArray",
+  "declaration": "function stringifyArray(array: Array<unknown>, indent: string | undefined): string {",
+  "startLine": 119,
+  "endLine": 151,
+  "findings": [
+    {
+      "rule": "typescript:S3776",
+      "line": 119,
+      "message": "Refactor this function to reduce its Cognitive Complexity from 21 to the 15 allowed."
+    }
+  ],
+  "baseSha": "f68a459ce51ccfce1a19d68724718db423fe4d1f",
+  "pinCases": 0,
+  "pinRequests": 0,
+  "strengthened": false,
+  "attempts": [],
+  "verdict": "",
+  "reason": "",
+  "closed": false
+}
