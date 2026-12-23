@@ -26,9 +26,9 @@
       "failures": []
     }
   ],
-  "verdict": "",
-  "reason": "",
-  "closed": false,
+  "verdict": "merged",
+  "reason": "tests, quality gate and 52 pins passed on attempt 1",
+  "closed": true,
   "bite": {
     "total": 51,
     "killed": 44,
