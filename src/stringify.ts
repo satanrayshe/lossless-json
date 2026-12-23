@@ -53,20 +53,55 @@ export function stringify(
    * Stringify a value
    */
   function stringifyValue(value: unknown, indent: string | undefined): string | undefined {
-    if (Array.isArray(numberStringifiers)) {
-      const stringifier = numberStringifiers.find((item) => item.test(value))
-      if (stringifier) {
-        const str: unknown = stringifier.stringify(value)
-        if (typeof str !== 'string' || !isNumber(str)) {
-          throw new Error(
-            `Invalid JSON number: output of a number stringifier must be a string containing a JSON number (output: ${str})`
-          )
-        }
-        return str
-      }
+    const stringifiedNumber = applyNumberStringifiers(value)
+    if (stringifiedNumber !== undefined) {
+      return stringifiedNumber
     }
 
-    // primitives: same output as JSON.stringify, without calling it
+    const primitiveResult = stringifyPrimitive(value)
+    if (primitiveResult !== undefined) {
+      return primitiveResult
+    }
+
+    // Array
+    if (Array.isArray(value)) {
+      return stringifyArray(value, indent)
+    }
+
+    // Object (test lastly!)
+    if (value && typeof value === 'object') {
+      return stringifyObject(value as GenericObject<unknown>, indent)
+    }
+
+    return undefined
+  }
+
+  /**
+   * Apply number stringifiers if any
+   */
+  function applyNumberStringifiers(value: unknown): string | undefined {
+    if (!Array.isArray(numberStringifiers)) {
+      return undefined
+    }
+
+    const stringifier = numberStringifiers.find((item) => item.test(value))
+    if (!stringifier) {
+      return undefined
+    }
+
+    const str: unknown = stringifier.stringify(value)
+    if (typeof str !== 'string' || !isNumber(str)) {
+      throw new Error(
+        `Invalid JSON number: output of a number stringifier must be a string containing a JSON number (output: ${str})`
+      )
+    }
+    return str
+  }
+
+  /**
+   * Stringify primitives, boxed primitives, dates, lossless numbers, and bigints
+   */
+  function stringifyPrimitive(value: unknown): string | undefined {
     if (typeof value === 'string') {
       return JSON.stringify(value)
     }
@@ -98,16 +133,6 @@ export function stringify(
     // BigInt
     if (typeof value === 'bigint') {
       return value.toString()
-    }
-
-    // Array
-    if (Array.isArray(value)) {
-      return stringifyArray(value, indent)
-    }
-
-    // Object (test lastly!)
-    if (value && typeof value === 'object') {
-      return stringifyObject(value as GenericObject<unknown>, indent)
     }
 
     return undefined
