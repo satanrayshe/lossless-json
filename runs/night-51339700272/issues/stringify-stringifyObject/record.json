@@ -20,9 +20,9 @@
     {
       "n": 1,
       "requests": 7,
-      "tests": "not run",
-      "pins": "not run",
-      "gate": "NOT RUN",
+      "tests": "pass",
+      "pins": "pass",
+      "gate": "OK",
       "failures": []
     }
   ],
@@ -36,5 +36,9 @@
     "timedOut": 0,
     "noCoverage": 0,
     "score": 93.18
+  },
+  "pullRequest": {
+    "number": 4,
+    "url": "https://github.com/satanrayshe/lossless-json/pull/4"
   }
 }

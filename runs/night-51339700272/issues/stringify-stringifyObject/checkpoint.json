@@ -1,30 +1,33 @@
 {
   "workflowRunId": "workflow_run_4ca03bca-c9e2-4ad0-8f37-6bad4c02eab6",
   "checkpoint": {
-    "id": "workflow_checkpoint_d8f7bcca-62ff-48df-8e58-ef388caa9bc6",
+    "id": "workflow_checkpoint_09f0a519-4aea-4f52-a58a-f5586a3d39ab",
     "phase": "after_superstep",
-    "superstep": 3,
-    "createdAt": "2026-12-23T14:40:17.183Z",
+    "superstep": 4,
+    "createdAt": "2026-12-23T14:40:52.921Z",
     "completedNodeIds": [
       "input",
       "step_pin",
       "step_bite",
-      "step_fix"
+      "step_fix",
+      "step_check"
     ],
     "scheduledNodeIds": [
       "input",
       "step_pin",
       "step_bite",
-      "step_fix"
+      "step_fix",
+      "step_check"
     ],
     "matchedEdgeIds": [
       "input-step-pin",
       "step-pin-step-bite",
       "step-bite-step-fix",
-      "step-fix-step-check"
+      "step-fix-step-check",
+      "step-check-step-decide"
     ],
     "nextNodeIds": [
-      "step_check"
+      "step_decide"
     ],
     "state": {
       "input": {
@@ -68,6 +71,18 @@
           },
           "metadata": {
             "durationMs": 99895
+          }
+        },
+        "step_check": {
+          "id": "tool_call_0ac2535e-0b89-434e-9021-079b42998c42",
+          "name": "step_check",
+          "ok": true,
+          "content": {
+            "step": "check",
+            "summary": "attempt 1 passed all three checks"
+          },
+          "metadata": {
+            "durationMs": 35737
           }
         }
       },
@@ -206,6 +221,50 @@
             },
             "metadata": {
               "durationMs": 99895
+            }
+          }
+        },
+        {
+          "nodeId": "step_check",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-23T14:40:17.184Z",
+          "endedAt": "2026-12-23T14:40:52.921Z",
+          "input": {
+            "id": "tool_call_b8a5b75d-513a-476a-8a7f-26185f56e7c9",
+            "name": "step_fix",
+            "ok": true,
+            "content": {
+              "step": "fix",
+              "summary": "attempt 1: patch saved"
+            },
+            "metadata": {
+              "durationMs": 99895
+            }
+          },
+          "output": {
+            "id": "tool_call_0ac2535e-0b89-434e-9021-079b42998c42",
+            "name": "step_check",
+            "ok": true,
+            "content": {
+              "step": "check",
+              "summary": "attempt 1 passed all three checks"
+            },
+            "metadata": {
+              "durationMs": 35737
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_0ac2535e-0b89-434e-9021-079b42998c42",
+            "name": "step_check",
+            "ok": true,
+            "content": {
+              "step": "check",
+              "summary": "attempt 1 passed all three checks"
+            },
+            "metadata": {
+              "durationMs": 35737
             }
           }
         }
