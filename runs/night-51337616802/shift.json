@@ -6,8 +6,8 @@
   "attempted": [],
   "current": "",
   "currentStartedAt": "",
-  "backlogStart": -1,
-  "backlogNow": -1,
+  "backlogStart": 0,
+  "backlogNow": 0,
   "skipped": [],
   "handOvers": 0
 }
