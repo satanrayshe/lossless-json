@@ -7,12 +7,13 @@
     "utils-compareNumber",
     "stringify-stringifyArray",
     "parse-parseString",
-    "stringify-stringifyObject"
+    "stringify-stringifyObject",
+    "parse-parseObject"
   ],
-  "current": "",
-  "currentStartedAt": "2026-12-23T14:37:54.270Z",
+  "current": "parse-parseObject",
+  "currentStartedAt": "2026-12-23T15:16:42.623Z",
   "backlogStart": 8,
-  "backlogNow": 3,
+  "backlogNow": 2,
   "skipped": [],
   "handOvers": 1
 }

@@ -1,0 +1,23 @@
+{
+  "id": "parse-parseObject",
+  "file": "src/parse.ts",
+  "functionName": "parseObject",
+  "declaration": "function parseObject(): GenericObject<unknown> | undefined {",
+  "startLine": 43,
+  "endLine": 102,
+  "findings": [
+    {
+      "rule": "typescript:S3776",
+      "line": 43,
+      "message": "Refactor this function to reduce its Cognitive Complexity from 25 to the 15 allowed."
+    }
+  ],
+  "baseSha": "ffc0b7f8d265862cdfd123783fae22ebdff0d3a0",
+  "pinCases": 0,
+  "pinRequests": 0,
+  "strengthened": false,
+  "attempts": [],
+  "verdict": "",
+  "reason": "",
+  "closed": false
+}
