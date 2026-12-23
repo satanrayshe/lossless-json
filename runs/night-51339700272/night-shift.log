@@ -102,3 +102,7 @@
 20:49 IST (15:19 UTC)  foreman  parse-parseObject: starting step bite
 20:50 IST (15:20 UTC)  biter  parse-parseObject: the pins noticed 56 of 56 deliberate changes (bite score 100%)
 20:50 IST (15:20 UTC)  foreman  parse-parseObject: starting step fix
+20:50 IST (15:20 UTC)  fixer  parse-parseObject: a fresh session refactors parseObject; it cannot see the pins
+20:50 IST (15:20 UTC)  tirion  parse-parseObject: session fix-1 started (limit 25 model requests)
+20:50 IST (15:20 UTC)  tirion  parse-parseObject: session fix-1 ended: completed, 6 model requests, 18 s
+20:50 IST (15:20 UTC)  foreman  parse-parseObject: starting step check
