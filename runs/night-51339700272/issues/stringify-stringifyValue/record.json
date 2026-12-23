@@ -1,0 +1,23 @@
+{
+  "id": "stringify-stringifyValue",
+  "file": "src/stringify.ts",
+  "functionName": "stringifyValue",
+  "declaration": "function stringifyValue(value: unknown, indent: string | undefined): string | undefined {",
+  "startLine": 55,
+  "endLine": 114,
+  "findings": [
+    {
+      "rule": "typescript:S3776",
+      "line": 55,
+      "message": "Refactor this function to reduce its Cognitive Complexity from 20 to the 15 allowed."
+    }
+  ],
+  "baseSha": "559101f2c72a7b35eb0b901a64f97bbdb1090e6c",
+  "pinCases": 0,
+  "pinRequests": 0,
+  "strengthened": false,
+  "attempts": [],
+  "verdict": "",
+  "reason": "",
+  "closed": false
+}

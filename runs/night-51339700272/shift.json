@@ -8,12 +8,13 @@
     "stringify-stringifyArray",
     "parse-parseString",
     "stringify-stringifyObject",
-    "parse-parseObject"
+    "parse-parseObject",
+    "stringify-stringifyValue"
   ],
-  "current": "",
-  "currentStartedAt": "2026-12-23T15:16:42.623Z",
+  "current": "stringify-stringifyValue",
+  "currentStartedAt": "2026-12-23T15:55:30.341Z",
   "backlogStart": 8,
-  "backlogNow": 2,
+  "backlogNow": 1,
   "skipped": [],
   "handOvers": 1
 }
