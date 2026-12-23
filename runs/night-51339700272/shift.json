@@ -6,12 +6,13 @@
   "attempted": [
     "utils-compareNumber",
     "stringify-stringifyArray",
-    "parse-parseString"
+    "parse-parseString",
+    "stringify-stringifyObject"
   ],
-  "current": "",
-  "currentStartedAt": "2026-12-23T14:26:09.332Z",
+  "current": "stringify-stringifyObject",
+  "currentStartedAt": "2026-12-23T14:37:54.270Z",
   "backlogStart": 8,
-  "backlogNow": 4,
+  "backlogNow": 3,
   "skipped": [],
   "handOvers": 1
 }
