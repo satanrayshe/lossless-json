@@ -41,63 +41,83 @@ export function parse(
   return reviver ? revive(value, reviver) : value
 
   function parseObject(): GenericObject<unknown> | undefined {
-    if (text.charCodeAt(i) === codeOpeningBrace) {
-      i++
+    if (text.charCodeAt(i) !== codeOpeningBrace) {
+      return
+    }
+
+    i++
+    skipWhitespace()
+
+    const object: GenericObject<unknown> = {}
+    let initial = true
+    while (i < text.length && text.charCodeAt(i) !== codeClosingBrace) {
+      parseObjectMember(object, initial)
+      initial = false
+    }
+
+    if (text.charCodeAt(i) !== codeClosingBrace) {
+      throwObjectKeyOrEndExpected()
+    }
+    i++
+
+    return object
+  }
+
+  /**
+   * Parse a single object member (key: value) and handle duplicate keys.
+   */
+  function parseObjectMember(object: GenericObject<unknown>, initial: boolean): void {
+    if (!initial) {
+      eatComma()
       skipWhitespace()
+    }
 
-      const object: GenericObject<unknown> = {}
-      let initial = true
-      while (i < text.length && text.charCodeAt(i) !== codeClosingBrace) {
-        if (!initial) {
-          eatComma()
-          skipWhitespace()
-        } else {
-          initial = false
-        }
+    const start = i
 
-        const start = i
+    const key = parseString()
+    if (key === undefined) {
+      throwObjectKeyExpected()
+      return
+    }
 
-        const key = parseString()
-        if (key === undefined) {
-          throwObjectKeyExpected()
-          return // To make TS happy
-        }
+    skipWhitespace()
+    eatColon()
+    const value = parseValue()
 
-        skipWhitespace()
-        eatColon()
-        const value = parseValue()
+    if (value === undefined) {
+      throwObjectValueExpected()
+      return
+    }
 
-        if (value === undefined) {
-          throwObjectValueExpected()
-          return // To make TS happy
-        }
+    handleDuplicateKey(object, key, value, start)
+  }
 
-        // handle duplicate keys
-        // TODO: replace with hasOwn one day, when browser support is high enough
-        if (Object.prototype.hasOwnProperty.call(object, key) && !isDeepEqual(value, object[key])) {
-          // Note that we could also test `if(key in object) {...}`
-          // or `if (object[key] !== 'undefined') {...}`, but that is slower.
-          const returnedValue = onDuplicateKey({
-            key,
-            position: start + 1,
-            oldValue: object[key],
-            newValue: value
-          })
+  /**
+   * Handle duplicate keys in parsed object.
+   */
+  function handleDuplicateKey(
+    object: GenericObject<unknown>,
+    key: string,
+    value: unknown,
+    start: number
+  ): void {
+    // handle duplicate keys
+    // TODO: replace with hasOwn one day, when browser support is high enough
+    if (Object.prototype.hasOwnProperty.call(object, key) && !isDeepEqual(value, object[key])) {
+      // Note that we could also test `if(key in object) {...}`
+      // or `if (object[key] !== 'undefined') {...}`, but that is slower.
+      const returnedValue = onDuplicateKey({
+        key,
+        position: start + 1,
+        oldValue: object[key],
+        newValue: value
+      })
 
-          if (returnedValue !== undefined) {
-            setObjectKey(object, key, returnedValue)
-          }
-        } else {
-          setObjectKey(object, key, value)
-        }
+      if (returnedValue !== undefined) {
+        setObjectKey(object, key, returnedValue)
       }
-
-      if (text.charCodeAt(i) !== codeClosingBrace) {
-        throwObjectKeyOrEndExpected()
-      }
-      i++
-
-      return object
+    } else {
+      setObjectKey(object, key, value)
     }
   }
 
