@@ -13,8 +13,8 @@
     }
   ],
   "baseSha": "60a491811fd5ac31a4ca79ee6f8adc142dc3333b",
-  "pinCases": 0,
-  "pinRequests": 0,
+  "pinCases": 27,
+  "pinRequests": 19,
   "strengthened": false,
   "attempts": [],
   "verdict": "",
