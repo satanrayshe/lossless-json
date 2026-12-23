@@ -170,8 +170,6 @@ export function stringify(
       return stringifyValue(object.toJSON(), indent)
     }
 
-    // A replacer array is a property whitelist: duplicates must not produce
-    // duplicate keys in the output.
     const keys: string[] = Array.isArray(replacer)
       ? [...new Set(replacer.map(String))]
       : Object.keys(object)
@@ -181,36 +179,61 @@ export function stringify(
     }
 
     const childIndent = resolvedSpace ? indent + resolvedSpace : undefined
-    let first = true
-    let str = resolvedSpace ? '{\n' : '{'
+    const serializedPairs = collectObjectPairs(object, keys, childIndent)
+
+    if (serializedPairs.length === 0) {
+      return '{}'
+    }
+
+    const separator = resolvedSpace ? `,\n${childIndent}` : ','
+    const openBrace = resolvedSpace ? `{\n${childIndent}` : '{'
+    const closeBrace = resolvedSpace ? `\n${indent}}` : '}'
+
+    return openBrace + serializedPairs.join(separator) + closeBrace
+  }
+
+  /**
+   * Collect and serialize valid key-value pairs for an object
+   */
+  function collectObjectPairs(
+    object: GenericObject<unknown>,
+    keys: string[],
+    childIndent: string | undefined
+  ): string[] {
+    const pairs: string[] = []
 
     for (const key of keys) {
-      const value =
-        typeof replacer === 'function' ? replacer.call(object, key, object[key]) : object[key]
-
-      if (includeProperty(key, value)) {
-        const serialized = stringifyValue(value, childIndent)
-        // Like JSON.stringify, omit properties that have no JSON
-        // representation (e.g. an object whose toJSON() returns undefined).
-        if (serialized === undefined) {
-          continue
-        }
-
-        if (first) {
-          first = false
-        } else {
-          str += resolvedSpace ? ',\n' : ','
-        }
-
-        const keyStr = JSON.stringify(key)
-        str += resolvedSpace ? `${childIndent + keyStr}: ` : `${keyStr}:`
-
-        str += serialized
+      const serialized = serializeObjectProperty(object, key, childIndent)
+      if (serialized !== undefined) {
+        pairs.push(serialized)
       }
     }
 
-    str += resolvedSpace ? `\n${indent}}` : '}'
-    return str
+    return pairs
+  }
+
+  /**
+   * Serialize a single object property
+   */
+  function serializeObjectProperty(
+    object: GenericObject<unknown>,
+    key: string,
+    childIndent: string | undefined
+  ): string | undefined {
+    const value =
+      typeof replacer === 'function' ? replacer.call(object, key, object[key]) : object[key]
+
+    if (!includeProperty(key, value)) {
+      return undefined
+    }
+
+    const serialized = stringifyValue(value, childIndent)
+    if (serialized === undefined) {
+      return undefined
+    }
+
+    const keyStr = JSON.stringify(key)
+    return resolvedSpace ? `${keyStr}: ${serialized}` : `${keyStr}:${serialized}`
   }
 
   /**
