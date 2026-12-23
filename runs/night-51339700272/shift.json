@@ -8,7 +8,7 @@
     "stringify-stringifyArray",
     "parse-parseString"
   ],
-  "current": "parse-parseString",
+  "current": "",
   "currentStartedAt": "2026-12-23T14:26:09.332Z",
   "backlogStart": 8,
   "backlogNow": 4,
