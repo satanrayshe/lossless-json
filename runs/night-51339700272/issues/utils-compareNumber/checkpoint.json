@@ -1,0 +1,48 @@
+{
+  "workflowRunId": "workflow_run_cdde94f1-7e77-45d1-a63f-f6998ece2822",
+  "checkpoint": {
+    "id": "workflow_checkpoint_06914ae7-3734-494a-8118-8592b51cc706",
+    "phase": "after_superstep",
+    "superstep": 0,
+    "createdAt": "2026-12-23T13:08:56.429Z",
+    "completedNodeIds": [
+      "input"
+    ],
+    "scheduledNodeIds": [
+      "input"
+    ],
+    "matchedEdgeIds": [
+      "input-step-pin"
+    ],
+    "nextNodeIds": [
+      "step_pin"
+    ],
+    "state": {
+      "input": {
+        "issue": "utils-compareNumber"
+      },
+      "nodes": {
+        "input": {
+          "issue": "utils-compareNumber"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T13:08:56.427Z",
+          "endedAt": "2026-12-23T13:08:56.429Z",
+          "input": {
+            "issue": "utils-compareNumber"
+          },
+          "output": {
+            "issue": "utils-compareNumber"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "11d64fede9a760ee7b9c16f82d4c587ce9878975cb517d6f199da51b615c1c1a"
+  }
+}
