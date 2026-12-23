@@ -125,21 +125,7 @@ export function stringify(
     let str = resolvedSpace ? '[\n' : '['
 
     for (let i = 0; i < array.length; i++) {
-      const item =
-        typeof replacer === 'function' ? replacer.call(array, String(i), array[i]) : array[i]
-
-      if (resolvedSpace) {
-        str += childIndent
-      }
-
-      if (typeof item !== 'undefined' && typeof item !== 'function') {
-        const serialized = stringifyValue(item, childIndent)
-        // Values without a JSON representation (a symbol, or an object whose
-        // toJSON() returns undefined) become null inside an array.
-        str += serialized === undefined ? 'null' : serialized
-      } else {
-        str += 'null'
-      }
+      str += processArrayItem(array, i, childIndent)
 
       if (i < array.length - 1) {
         str += resolvedSpace ? ',\n' : ','
@@ -148,6 +134,29 @@ export function stringify(
 
     str += resolvedSpace ? `\n${indent}]` : ']'
     return str
+  }
+
+  /**
+   * Process and serialize a single array item
+   */
+  function processArrayItem(
+    array: Array<unknown>,
+    i: number,
+    childIndent: string | undefined
+  ): string {
+    const item =
+      typeof replacer === 'function' ? replacer.call(array, String(i), array[i]) : array[i]
+
+    let itemStr = resolvedSpace ? childIndent || '' : ''
+
+    if (typeof item !== 'undefined' && typeof item !== 'function') {
+      const serialized = stringifyValue(item, childIndent)
+      itemStr += serialized === undefined ? 'null' : serialized
+    } else {
+      itemStr += 'null'
+    }
+
+    return itemStr
   }
 
   /**
