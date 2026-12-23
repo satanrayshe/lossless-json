@@ -19,5 +19,13 @@
   "attempts": [],
   "verdict": "",
   "reason": "",
-  "closed": false
+  "closed": false,
+  "bite": {
+    "total": 56,
+    "killed": 55,
+    "survived": 0,
+    "timedOut": 1,
+    "noCoverage": 0,
+    "score": 100
+  }
 }
