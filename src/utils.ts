@@ -165,6 +165,32 @@ export function splitNumber(value: string): NumberSplit {
 }
 
 /**
+ * Compare two exponents.
+ */
+function compareExponents(aExp: number, bExp: number, sign: -1 | 1): 1 | 0 | -1 {
+  if (aExp > bExp) {
+    return sign
+  }
+  if (aExp < bExp) {
+    return (-sign as -1 | 1)
+  }
+  return 0
+}
+
+/**
+ * Compare two digit strings.
+ */
+function compareDigits(aDigits: string, bDigits: string, sign: -1 | 1): 1 | 0 | -1 {
+  if (aDigits > bDigits) {
+    return sign
+  }
+  if (aDigits < bDigits) {
+    return (-sign as -1 | 1)
+  }
+  return 0
+}
+
+/**
  * Compare two strings containing a numeric value
  * Returns 1 when a is larger than b, 0 when they are equal,
  * and -1 when a is smaller than b.
@@ -186,7 +212,10 @@ export function compareNumber(a: string, b: string): 1 | 0 | -1 {
   }
 
   if (aa.digits === '0') {
-    return bb.digits === '0' ? 0 : -1
+    if (bb.digits === '0') {
+      return 0
+    }
+    return -1
   }
 
   if (bb.digits === '0') {
@@ -194,10 +223,10 @@ export function compareNumber(a: string, b: string): 1 | 0 | -1 {
   }
 
   if (aa.exponent !== bb.exponent) {
-    return aa.exponent > bb.exponent ? sign : aa.exponent < bb.exponent ? (-sign as Sign) : 0
+    return compareExponents(aa.exponent, bb.exponent, sign)
   }
 
-  return aa.digits > bb.digits ? sign : aa.digits < bb.digits ? (-sign as Sign) : 0
+  return compareDigits(aa.digits, bb.digits, sign)
 }
 
 /**
